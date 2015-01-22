@@ -1,74 +1,15 @@
 # Bishop's Map #
 
-## How it works ##
-Your world, as you describe it in gamedata.js, is divided up into "rooms": Each room is a particular scene in which your character has to make decisions. They could be literal rooms – in, say, a castle – but they could also be simply points along the way: For example, if you are walking through a forest, the path would be made up of many small rooms, not one giant one.
+[[Game structure]]
 
-## Setting game information ##
-You can specify a few details about your game, to be displayed to players over the course of their play, by modifying the object in gamedata.js called "game."
+[[Storing game metadata]]
 
-**title** [string] *required*<br>
-The name of your game. displayed at the top of the screen during gameplay.
+[[Creating rooms]]
 
-*Example: `"title" : "The Dark Hedgehog"`*
+[[Adding actions to rooms]] (*incomplete*)
 
-## Making a room ##
-To add a room, modify the section of gamedata.js that declares the object called "rooms." In it, there are smaller objects, each one a separate room (i.e. "lobby," or "foyer."). Each room is defined by its parameters:
 
-**type** ["room"] *required*<br>
-Helps to delineate rooms from other types of menues, such as stores or menus.
-
-*Example: `"type" : "room"`*
-
---
-
-**name** [string] *required*<br>
-The text that is displayed when the room is referenced from elsewhere – for example, "To the west is [name]."
-
-*Example: `"name" : "another stretch of the trail"`*
-
---
-
-**title** [string]<br>
-If you want a boldface headline to appear at the top of the room's description, add this to the "room" object.
-
-*Example: `"title" : "The Fire Room"
-
---
-
-**entrance text** [string] *required*<br>
-The text displayed when a player enters the room.
-
-*Example: `"entrance text" : "You are in a dark, moist dungeon. Oddly enough, it smells like cotton candy."`*
-
---
-
-**exits** [object] *required*<br>
-A simple object that associates directions with rooms – it tells the system which room to move into when the player types "go [direction]."
-
-*Example:*<br>
-```json
-"exits" : {
-	"west" : "foyer",
-	"north" : "laundry room"
-}
-```
-
---
-
-**items** [object]<br>
-A structure describing anything with which the player can interact. See "Adding items to rooms," below.
-
---
-
-**prompt** [string]<br>
-Adding this trait to the room modifies the prompt for a command that the player is shown when they are inside.
-
-*Example: `"prompt" : "\"Well,\" the ogre asks, \"what do we do?\""`*
-
---
-
-**actions** [object]<br>
-A list of verbs the player can execute, independently of those that can be used on an object. Lots of other possibilities with actions – see "Describing possible actions" below.
+## The rest of the unsorted docs:
 
 
 ## Adding items to rooms ##
