@@ -4,31 +4,36 @@ To add a room, modify the section of gamedata.js that declares the object called
 
 ## room
 
-### type
+### Location
+A top-level object in the gamedata.js file.
+
+### Parameters
+
+#### type
 ["room"] *required*
 
 Helps to delineate rooms from other types of interactions the player would have with the game, such as [[menus|Creating menus]].
 
 
-### name
+#### name
 [string] *required*
 
 The text that is displayed when the room is referenced from elsewhere – for example, "To the west is [name]."
 
 
-### title
+#### title
 [string]
 
 If you want a boldface headline to appear at the top of the room's description, add this trait to the room.
 
 
-### entrance text
+#### entrance text
 [string] *required*
 
 The text displayed when a player enters the room.
 
 
-### exits
+#### exits
 [associative array] *required*
 
 A simple object that associates directions with the names of rooms – it tells the system which room to move into when the player types "go [direction]." Traditionally, the four cardinal directions (east, west, north, south) are the easiest for players to recognize right away, but you can use any here. "Up," for example, might be used for a room with a ladder, so that a command to `go up` would put the player in the upper room.
@@ -42,25 +47,25 @@ A simple object that associates directions with the names of rooms – it tells 
 ```
 
 
-### items
+#### items
 [object]
 
 A structure describing anything with which the player can interact. See the [[separate article on items|Adding items to rooms]] for more information.
 
 
-### prompt
+#### prompt
 [string]
 
 Adding this trait to the room modifies the prompt for a command that the player is shown when they are inside. It changes nothing about the room itself or how commands are interpreted, only how they are solicited from the user.
 
 
-### actions
+#### actions
 [object]
 
 A list of verbs the player can execute that shouldn't directly affect a particular object in the room. See [[the article on actions|Adding actions to rooms]] for details.
 
 
-## General example
+### General example
 In gamedata.js:
 ```json
 "rooms" : {
