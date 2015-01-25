@@ -1,7 +1,104 @@
 ## When to implement
 
-Interpreting a command as an action differs from interpreting a command as an act upon an item in the room only in that the action will not alter the direct object of the command. An example: Giving players the ability to `smash the pumpkin` would entail adding an object called "pumpkin" and giving it a potential status called "smash," so that the engine can track whether or not the player has already smashed it. For a command like `inspect trophy`, however, inspecting the trophy *wouldn't change anything about the item itself*, so you could list "inspect" as an available action and "trophy" as an available direct object of "inspect."
+"Actions" work similarly to items, in that they function by associating a verb, a direct object, and a set of consequences. Actions are used when the direct object isn't of particular concern – "read the plaque," for example, should probably show the player some information, but the state of the plaque will probably not change. If you needed to keep track of whether the player had *read the plaque before*, that would be a good use for [[an item|Adding items to rooms]] instead of an action.
 
-Actions are also useful for interpreting commands that should affect *more* than just an object: For example, the command `open the gates` could be interpreted as an item called "gates" being put into the status "open," but that would limit the effect that command would have. Using "open" as an action, and "gates" as an available direct object of it, allows you to alter other game properties when it's performed: For example, `open the gates` could switch the status of a `gates` object to "open," but also be used to add an exit to the room containing the gates. When the gates are closed, the player may not be able to go south. But opening the gates adds an exit into the woods to the south, creating a working door.
+Another example: Giving players the ability to `smash the pumpkin` would entail adding an object called "pumpkin" and giving it a potential status called "smash," so that the engine can track whether or not the player has already smashed it. For a command like `inspect trophy`, however, inspecting the trophy *wouldn't change anything about the item itself*, so you could list "inspect" as an available action and "trophy" as an available direct object of "inspect."
 
-**This will work as intended because the engine evaluates a command for being an allowable action before it looks for items in the room to act upon.** So, if the object referenced in a command like `open the gates` is listed in the room's data as both the direct object of an action ("open") and an item that can be acted on ("gates," with a potential status of "open"), the action will always take precedence.
+(A brief caveat: Keep in mind that, when the engine evaluates a command, it looks for actions to be executed *before* it looks for items to be acted upon. This is unlikely to matter in most of your writing, but keep in mind that if you have an action like "inspect trophy," for example, the parser will find that command and allow the player to execute it without it ever getting to the "item" section entry for "trophy." So "inspect trophy" will always work, even if the trophy is removed from the room as an item - you'd have to remove the action separately.)
+
+## actions
+
+### Location
+Inside a "room" object in the gamedata.js file.
+
+### Parameters
+
+#### (action)
+[object] *required*
+
+This is the verb input by the player that you want to react to.
+
+*Example:*<br>
+```json
+"armory" : {
+	...
+	"actions" : {
+		"talk" : {
+			...
+		}
+	}
+}
+
+```
+
+#### (direct object)
+[object] *required*
+
+The noun that the object is being done *to*. All actions need a target.
+
+*Example:*<br>
+```json
+"armory" : {
+	...
+	"actions" : {
+		"talk" : {
+			"armorer" : {
+				...
+			}
+		}
+	}
+}
+
+```
+
+
+### Consequences of actions ###
+When describing what happens at the intersection of a particular verb with a particular direct object, there are several things that can occur:
+
+#### move**
+[string]
+
+Send the player to another room or menu.
+
+*Example:*<br>
+```json
+"armory" : {
+	...
+	"actions" : {
+		"talk" : {
+			"armorer" : {
+				"move" : "armorer"
+			}
+		}
+	}
+}
+
+#### print
+[string]
+
+Keep the player in the current location, but print an informational message.
+
+*Example:*<br>
+```json
+"armory" : {
+	...
+	"actions" : {
+		"talk" : {
+			"armorer" : {
+				"print" : "He doesn't want to talk to you."
+			}
+		}
+	}
+}
+
+```
+
+
+### Special commands ##
+Some commands are built into the engine and don't have to be specified by the user:
+
+#### go _[direction]_
+When a player is in a room, `go` looks into the room's "directions" object, finds the room associated with the direction the player entered, and moves into that room.
+
+#### view inventory
+Displays the items in the player's inventory.
