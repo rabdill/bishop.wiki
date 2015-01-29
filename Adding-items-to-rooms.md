@@ -1,0 +1,149 @@
+## When to implement
+Items are objects that can be acted upon inside a given room. They exist in different "states," which determine how they are described and how the player can interact with them. The "items" object can be added to any room.
+
+An item's state is determined directly by the last action taken upon it: A pumpkin, for example, might start in the state "default." If the player types `smash pumpkin`, and "smash" is one of the verbs that can be used against "pumpkin," then the pumpkin would be put into the state "smash."
+
+##items
+
+###(item name)
+[string] *required*
+
+The "items" object is made up of smaller objects in which the item is described. At this top-level object, however, the  *key* contains the important information: It's the name of the thing, and the primary way the player would refer to the object. If there is a big pumpkin on a porch somewhere, you would call it "pumpkin," because that's what the player would use when they said "smash the pumpkin."
+
+*Example:*<br>
+```json
+"patio" : {
+	...
+	"items" : {
+		"pumpkin" : {
+			...
+		}
+}
+
+```
+
+### name
+[string] *required*
+
+This is the first key-value pair inside the object for the individual item. It is used when printing a description of the item when there isn't a larger context. For example, if it is a huge battle axe, the item will probably be referred to by the player as "axe" (as in, "take axe"), but when it appears in the player's inventory, you'll likely want it to be something a little more descriptive -- "battle axe," perhaps?
+
+*Example:*<br>
+```json
+"pumpkin" : {
+	"name" : "big pumpkin"
+	...
+}
+```
+
+### status
+[string] *required*
+
+Initially, this is just the name of the state the item is in when it's just lying around, waiting to be acted upon. "Default" is probably a safe one to go with here, but in some cases, such as a torch, you might use something like "unlit" to be more descriptive, and also because it's a state to which the object might actually return.
+
+### states
+[object] *required*
+
+This is another object inside the item, in which we store all the different states in which the object can exist, and what the player is told as they move between them.
+
+The states, for all effective purposes, double as a list of verbs that can be done to the object. "Take," for example, is a common state: It's the state an object is in after it was lying around and the player took it by saying something like `take flashlight`. If you don't have any states other than the one in which the item starts, then the player will never be able to interact with it.
+
+*Example:*<br>
+```json
+"pumpkin" : {
+	"name" : "big pumpkin",
+	"status" : "default",
+	"states" : {
+		"default" : {...},
+		"take" : {...},
+		"smash" : {...}
+	}
+	...
+}
+```
+
+#### descriptor
+[string] *required*
+
+The text displayed to the player when they are in the same room as the item. Each state the item could be in needs to have a separate descriptor – even if it's blank. This text will appear in a room's description, after the "description" but before the listing of what rooms are in which direction.
+
+*Example:*
+```json
+"pumpkin" : {
+	"name" : "big pumpkin",
+	"status" : "default",
+	"states" : {
+		"default" : {
+			"descriptor" : "A really big pumpkin sits on the ground here."
+			...
+		},
+		"take" : {
+			"descriptor" : ""
+			...
+		},
+		"smash" : {
+			"descriptor" : "The gloppy old remains of a pumpkin sit in a gross little pile here."
+			...
+		}
+	}
+}
+```
+Notice how the "take" descriptor in this case is an empty string (""). This is because you don't want a description of the pumpkin to be displayed after the player took it: If the player typed `take pumpkin`, the pumpkin would be put into the "take" state, but you wouldn't want to print something like "A big pumpkin USED TO be here," right?
+
+#### from
+[object] *required*
+
+This is another entry inside each of the item's possible states – you can *technically* exclude it from a state's description, but that will essentially make it impossible for the player to ever directly move the item into that state.
+
+It's the transitory message the player sees when they move an item between states, and it also serves as a list of allowed transitions. If you `smash the pumpkin`, for example, you can no longer `take the pumpkin`. See why below:
+
+*Example:*<br>
+```json
+"pumpkin" : {
+	"name" : "big pumpkin",
+	"status" : "default",
+	"states" : {
+		"default" : {
+			"descriptor" : "A really big pumpkin sits on the ground here."
+		},
+		"take" : {
+			"descriptor" : "",
+			"from" : {
+				"default" : "You pick up the pumpkin and, somehow, get it wedged into your backpack."
+			}
+		},
+		"smash" : {
+			"descriptor" : "The gloppy old remains of a pumpkin sit in a gross little pile here.",
+			"from" : {
+				"default" : "You raise the pumpkin high above your head and throw it at the ground with all your strength. It splatters with a satisfying crack-splunk."
+			}
+		}
+	}
+}
+```
+This pumpkin's states are pretty straightforward: It starts in "default." If the player types `take pumpkin`, the engine will follow the following steps:
+
+1. It will see that "pumpkin" is the direct object in this command.
+1. It will look in the current room's "items" property to see if "pumpkin" is one of them.
+1. Finding "pumpkin" in the list of items, it will look to see if "take" is one of the possible states in which the pumpkin can be put.
+1. Finding that "take" is indeed a valid state for "pumpkin," it will look inside the "from" property of the pumpkin's "take" state, to see if the current status of the pumpkin ("default," in this case) is a state from which the player is allowed to `take` it.
+1. It will find that the player is allowed to move the pumpkin from the "default" state to the "take" state, and so will change the pumpkin's state to "take." It will also display the message associated with moving the pumpkin from "default" to "take" -- in the example above, that term would be "You pick up the pumpkin and, somehow, get it wedged into your backpack."
+
+## Special commands
+Some states have other consequences automatically attached to them when an item is moved into them.
+
+### take
+When a player takes an item, everything happens exactly as it would above: The engine verifies "take" is a valid state to move into, then prints the transitory message. In *addition*, the player's inventory will have **one of that item added to it**.
+
+Inventory items are grouped by the "name" property of the items being taken, so consistency is important. If the player takes the big pumpkin off of the porch, for example, their inventory would read:
+```
+big pumpkin x 1
+```
+Later, if the player finds another pumpkin, say, in the forest, you would probably want them to be grouped in the inventory as well, so making the name ("big pumpkin") match would be important, so the inventory will look like this:
+```
+big pumpkin x 2
+```
+If you make the name something different -- "heavy pumpkin," for example, then they won't be grouped properly in the inventory, and it will look like this:
+```
+big pumpkin x 1
+heavy pumpkin x 1
+```
