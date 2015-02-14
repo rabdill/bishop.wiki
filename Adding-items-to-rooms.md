@@ -128,6 +128,42 @@ This pumpkin's states are pretty straightforward: It starts in "default." If the
 1. Finding that "take" is indeed a valid state for "pumpkin," it will look inside the "from" property of the pumpkin's "take" state, to see if the current status of the pumpkin ("default," in this case) is a state from which the player is allowed to `take` it.
 1. It will find that the player is allowed to move the pumpkin from the "default" state to the "take" state, and so will change the pumpkin's state to "take." It will also display the message associated with moving the pumpkin from "default" to "take" -- in the example above, that term would be "You pick up the pumpkin and, somehow, get it wedged into your backpack."
 
+## Synonyms
+Like with [actions](https://github.com/rabdill/bishops_map/wiki/Adding-actions-to-rooms#synonyms), you can attach synonyms to items *and* to states in which the items can be put -- so `take lighter` can be the same as `grab lighter` can be the same as `pick up zippo`, if you want them to be. The two objects you can add to a room's "synonyms" property for modifying items are "items" and "item states," which will provide the parser alternative words for recognizing verbs and direct objects. For the "lighter" example above, for instance, this is how you would structure that part of the room's description:
+
+```json
+"lighter" : {
+	"name" : "silver Zippo lighter",
+	"status" : "default",
+	"states" : {
+		"default" : {
+			"descriptor" : "A shiny lighter is on the ground."
+		},
+		"take" : {
+			"descriptor" : "",
+			"from" : {
+				"default" : "You bend down and snatch up the lighter. It's still warm."
+			}
+		},
+		"kick" : {
+			"descriptor" : "",
+			"from" : {
+				"default" : "You take two steps and kick the lighter as hard as you can. It skitters across the pavement and lands somewhere in a little shrub across the way."
+			}
+		}
+	},
+	"synonyms" : {
+		"item states" : {
+			"take" : ["grab", "pick"]
+		},
+		"items" : {
+			"lighter" : ["zippo"]
+		}
+	}
+}
+```
+*Note: Even if there is only one synonym, as above for "lighter," >>you must wrap the synonyms in an array.<< Writing `"lighter" : "zippo"` won't work; `"lighter" : ["zippo"]` will.*
+
 ## Special commands
 Some states have other consequences automatically attached to them when an item is moved into them.
 
