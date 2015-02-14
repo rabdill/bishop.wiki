@@ -102,3 +102,25 @@ When a player is in a room, `go` looks into the room's "directions" object, find
 
 #### view inventory
 Displays the items in the player's inventory.
+
+## Synonyms
+You can have multiple commands point at one result: `break pumpkin`, for example, should probably have the same result as typing `smash pumpkin`. To do this, simply add a "synonyms" property to the room you're editing. Inside of it, create an "actions" property, in which you associate the actions with any synonyms you might want them to have.
+
+*Example:*<br>
+```json
+"armory" : {
+	...
+	"actions" : {
+		"talk" : {
+			"armorer" : {
+				"print" : "He doesn't want to talk to you."
+			}
+		}
+	},
+	"synonyms" : {
+		"actions" : {
+			"talk" : ["greet", "speak"]
+		}
+	}
+}
+```
