@@ -131,7 +131,8 @@ You can have multiple commands point at one result: `talk to armorer`, for examp
 ### For objects
 The direct object referenced by your command can also have synonyms set -- in the "armorer" situation shown above, for example, we would set synonyms for `talk to armorer` by saying `speak` and `greet` was the same as `talk`. Direct object synonyms would let us, with the code below, substitute `man` for `armorer`. This way, the user could type what you originally intended -- `talk to armorer` -- or any of several combinations of verbs and direct objects that should do the same thing: `speak to the man`, maybe, or `greet clerk`.\*
 
-*Example:*<br>
+The direct objects aren't listed with the actions in the "synonyms" property, however: They are included in the "items" section of the synonyms, like this:
+
 ```json
 "armory" : {
 	...
@@ -152,4 +153,6 @@ The direct object referenced by your command can also have synonyms set -- in th
 	}
 }
 ```
+They are included there to avoid having to add another section to the "synonyms" property when there should never be overlap between items and direct objects in your room anyway -- and even if there were, you'd probably want them to have the same synonyms anyway.
+
 \*Articles such as "to" and "the" are automatically stripped out of commands, and you shouldn't worry about them. `talk man` will work the same way as `talk to the man`, so you should just use verbs like "talk" and "speak" instead of "talk to" and "speak to."
