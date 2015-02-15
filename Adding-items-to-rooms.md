@@ -129,32 +129,54 @@ This pumpkin's states are pretty straightforward: It starts in "default." If the
 1. It will find that the player is allowed to move the pumpkin from the "default" state to the "take" state, and so will change the pumpkin's state to "take." It will also display the message associated with moving the pumpkin from "default" to "take" -- in the example above, that term would be "You pick up the pumpkin and, somehow, get it wedged into your backpack."
 
 ## Synonyms
-Like with [actions](https://github.com/rabdill/bishops_map/wiki/Adding-actions-to-rooms#synonyms), you can attach synonyms to items *and* to states in which the items can be put -- so `take lighter` can be the same as `grab lighter` can be the same as `pick up zippo`, if you want them to be. The two objects you can add to a room's "synonyms" property for modifying items are "items" and "item states," which will provide the parser alternative words for recognizing verbs and direct objects. For the "lighter" example above, for instance, this is how you would structure that part of the room's description:
+Like with [actions](https://github.com/rabdill/bishops_map/wiki/Adding-actions-to-rooms#synonyms), you can attach synonyms to items *and* to states in which the items can be put -- so `take lighter` can be the same as `grab lighter` can be the same as `pick up zippo`, if you want them to be. The two objects you can add to a room's "synonyms" property for modifying items are "items" and "item states," which will provide the parser alternative words for recognizing verbs and direct objects.
+
+For items, you only need to create the "items" entry in the "synonyms" of the room, then associate the items with a list of their synonyms (i.e. `"lighter" : ["zippo"]`. Note that the synonyms are wrapped in a list here, despite there being only one. *Synonyms always need to be inside a list*. They won't work in other formats.
+
+For item states, you need to add the "item states" entry into the "synonyms" of the room, then create another entry for the item inside of it. Inside *that* entry, you can put your states and their synonyms. I.e.:
+```
+"synonyms" : {
+	"item states" : {
+		"frog" : {
+			"pet" : ["tickle", "feel", "touch"]
+		}
+	}
+}
+```
+For the "lighter" example above, for instance, this is how you would structure that part of the room's description:
 
 ```json
-"lighter" : {
-	"name" : "silver Zippo lighter",
-	"status" : "default",
-	"states" : {
-		"default" : {
-			"descriptor" : "A shiny lighter is on the ground."
-		},
-		"take" : {
-			"descriptor" : "",
-			"from" : {
-				"default" : "You bend down and snatch up the lighter. It's still warm."
-			}
-		},
-		"kick" : {
-			"descriptor" : "",
-			"from" : {
-				"default" : "You take two steps and kick the lighter as hard as you can. It skitters across the pavement and lands somewhere in a little shrub across the way."
+"parking lot" : {
+	"type" : "room",
+	...
+	"items" {
+		"lighter" : {
+			"name" : "silver Zippo lighter",
+			"status" : "default",
+			"states" : {
+				"default" : {
+					"descriptor" : "A shiny lighter is on the ground."
+				},
+				"take" : {
+					"descriptor" : "",
+					"from" : {
+						"default" : "You bend down and snatch up the lighter. It's still warm."
+					}
+				},
+		"		kick" : {
+					"descriptor" : "",
+					"from" : {
+						"default" : "You take two steps and kick the lighter as hard as you can. It skitters across the pavement and lands somewhere in a little shrub across the way."
+					}
+				}
 			}
 		}
-	},
+	}
 	"synonyms" : {
 		"item states" : {
-			"take" : ["grab", "pick"]
+			"lighter" : {
+				"take" : ["grab", "pick"]
+			}
 		},
 		"items" : {
 			"lighter" : ["zippo"]
