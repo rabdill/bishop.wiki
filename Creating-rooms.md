@@ -24,7 +24,7 @@ The text that is displayed when the room is referenced from elsewhere – for ex
 #### title
 [string]
 
-If you want a boldface headline to appear at the top of the room's description, add this trait to the room.
+If you want a boldface headline to appear at the top of the room's description, add this trait to the room. This could just be the name of the room ("Bedroom"), but it could also be useful to help players keep track of what area of the map they're navigating within: If part of your game happens in a dark forest, for example, and there are 15 different rooms inside the forest, you might make "The Dark Forest" the headline for all of those rooms.
 
 
 #### entrance text
