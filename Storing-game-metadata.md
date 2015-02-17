@@ -12,6 +12,11 @@ A top-level object in the gamedata.js file.
 
 The name of your game. displayed at the top of the screen during gameplay.
 
+#### print directions
+[boolean] *Default: true*
+
+This setting determines whether Bishop's Map automatically prints the exits of whatever room the player is in. If set to true, it will print the direction and the name of the room ("To the west is the bakery."), if set to false the engine will print only the description of the room.
+
 
 #### (variables)
 [key-value pair]
