@@ -76,7 +76,7 @@ Send the player to another room or menu.
 #### print
 [string]
 
-Keep the player in the current location, but print an informational message.
+Keep the player in the current location, but print an informational message. (This message will be printed in the "messages" box, not the "descriptions" box in which the room's description appears. The description will be reloaded, however, so any changes you make to the room will be portrayed.)
 
 *Example:*<br>
 ```json
