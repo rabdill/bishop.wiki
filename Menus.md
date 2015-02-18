@@ -29,7 +29,7 @@ The text explaining to the player the decision that is to be made. The "question
 ```json
 "armorer" : {
 	"type" : "menu",
-	"Description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\""
+	"description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\""
 	...
 }
 ```
@@ -43,7 +43,7 @@ If you want to change the way in which the player is asked for a response, next 
 ```json
 "armorer" : {
 	"type" : "menu",
-	"Description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
+	"description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
 	"prompt" : "How do you respond?"
 	...
 }
@@ -58,7 +58,7 @@ A list of options for the player to choose, along with their corresponding resul
 ```json
 "armorer" : {
 	"type" : "menu",
-	"Description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
+	"description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
 	"prompt" : "How do you respond?",
 	"choices" : [
 		{...},
@@ -77,7 +77,7 @@ The text of one of the options given to the player.
 ```json
 "armorer" : {
 	"type" : "menu",
-	"Description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
+	"description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
 	"prompt" : "How do you respond?",
 	"choices" : [
 		{
@@ -105,7 +105,7 @@ The name of the room or menu to which you're shipping the player.
 ```json
 "armorer" : {
 	"type" : "menu",
-	"Description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
+	"description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
 	"prompt" : "How do you respond?",
 	"choices" : [
 		{
@@ -129,7 +129,7 @@ In the example below, making the "Never mind, I'm all set." choice would move th
 ```json
 "armorer" : {
 	"type" : "menu",
-	"Description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
+	"description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
 	"prompt" : "How do you respond?",
 	"choices" : [
 		{
@@ -154,7 +154,7 @@ For choices that have a "move" response type, adding this parameter *permanently
 ```json
 "armorer" : {
 	"type" : "menu",
-	"Description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
+	"description" : "\"Hi, pal,\" the armorer says, \"what can I do for you?\"",
 	"prompt" : "How do you respond?",
 	"choices" : [
 		{
