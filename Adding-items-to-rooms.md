@@ -133,16 +133,16 @@ Like with [actions](https://github.com/rabdill/bishops_map/wiki/Adding-actions-t
 
 For items, you only need to create the "items" entry in the "synonyms" of the room, then associate the items with a list of their synonyms (i.e. `"lighter" : ["zippo"]`. Note that the synonyms are wrapped in a list here, despite there being only one. *Synonyms always need to be inside a list*. They won't work in other formats.
 
-For item states, you need to add the "item states" entry into the "synonyms" of the room, then create another entry for the item inside of it. Inside *that* entry, you can put your states and their synonyms. I.e.:
+For item states, you need to add the "item states" entry into the "synonyms" of the room, then create an entry for the item state, in which you make a list of its synonyms. If you had a room with a frog in it, for example, and the action you were accounting for was `pet the frog`, it might look like this:
 ```
 "synonyms" : {
 	"item states" : {
-		"frog" : {
-			"pet" : ["tickle", "feel", "touch"]
-		}
+		"pet" : ["tickle", "feel", "touch"]
 	}
 }
 ```
+*(Note: Because the states in the "synonyms" section aren't associated with a particular item, these synonyms set here will apply to ANY items in the room. So above, if you could `tickle` the frog, but had the option to `pet` a whale, `tickle the whale` would ALSO be interpreted as `pet whale`.)*
+
 For the "lighter" example above, for instance, this is how you would structure that part of the room's description:
 
 ```json
