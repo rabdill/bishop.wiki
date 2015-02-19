@@ -35,6 +35,23 @@ This is the first key-value pair inside the object for the individual item. It i
 }
 ```
 
+### messages
+[object]
+
+These are pre-defined messages that are shown to the user when they try to use a particular verb against an item. This is where you can define `examine pumpkin`, for example, so when the user types in that command, they see a description of the pumpkin without altering the state that it's in. This is also good for disallowing particular commands by making a rejection message, such as not letting the player `eat the pumpkin` and telling them why.
+
+*Example:*<br>
+```json
+"pumpkin" : {
+	"name" : "big pumpkin",
+	"messages" : {
+		"examine" : "Seems like a pretty standard pumpkin. Maybe a little too mushy on top.",
+		"eat" : "The pumpkin would taste disgusting as it is, and you don't have time to make a pie."
+	},
+	...
+}
+```
+
 ### status
 [string] *required*
 
@@ -51,6 +68,10 @@ The states, for all effective purposes, double as a list of verbs that can be do
 ```json
 "pumpkin" : {
 	"name" : "big pumpkin",
+	"messages" : {
+		"examine" : "Seems like a pretty standard pumpkin. Maybe a little too mushy on top.",
+		"eat" : "The pumpkin would taste disgusting as it is, and you don't have time to make a pie."
+	},
 	"status" : "default",
 	"states" : {
 		"default" : {...},
@@ -70,6 +91,10 @@ The text displayed to the player when they are in the same room as the item. Eac
 ```json
 "pumpkin" : {
 	"name" : "big pumpkin",
+	"messages" : {
+		"examine" : "Seems like a pretty standard pumpkin. Maybe a little too mushy on top.",
+		"eat" : "The pumpkin would taste disgusting as it is, and you don't have time to make a pie."
+	},
 	"status" : "default",
 	"states" : {
 		"default" : {
