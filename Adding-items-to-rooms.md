@@ -151,7 +151,7 @@ The states, for all effective purposes, double as a list of verbs that can be do
 	"status" : "default",
 	"states" : {
 		"default" : {...},
-		"smash" : {...}sit there
+		"smash" : {...}
 	}
 	...
 }
@@ -188,6 +188,9 @@ The text displayed to the player when they are in the same room as the item. Eac
 }
 ```
 Notice how the "take" descriptor in this case is an empty string (""). This is because you don't want a description of the pumpkin to be displayed after the player took it: If the player typed `take pumpkin`, the pumpkin would be put into the "take" state, but you wouldn't want to print something like "A big pumpkin USED TO be here," right?
+
+#### changes
+See [[the article on change processing|Modifying game state from within the game]] for how to changes values elsewhere in the game when an object is moved into a particular state.
 
 #### from
 [object] *required*
