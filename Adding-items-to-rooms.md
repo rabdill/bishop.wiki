@@ -52,6 +52,82 @@ These are pre-defined messages that are shown to the user when they try to use a
 }
 ```
 
+### take
+[object]
+
+If you want the player to be able to pick up (`take`) the item you're describing, you need to add a "take" parameter: Inside the "take" object, you need to include any states that the item is allowed to be in when the player takes it, plus the message displayed to the player when the item is taken.
+
+For example: There is a pumpkin in a room, that you can either allow to sit there or `smash`. With this setup, you can't pick it up yet:
+```json
+"town square": {
+    ...
+    "items" : {
+        "pumpkin" : {
+            "name" : "pumpkin",
+            "status" : "default",
+            "states" : {
+                "default" : {
+                    "descriptor" : "A large pumpkin sits by the door."
+                },
+                "smash" : {
+                    "descriptor" : "The gloppy remains of a smashed-up old pumpkin sit by the door.",
+                    "from" : {
+                        "default" : "You lift the pumpkin high over your head and slam it back down on the porch. It crumbles into little pumpkin chunklets."
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+If you add a "take" property, you can specify a message for when the player tries to `take the pumpkin` when the pumpkin is in the "default" status:
+```json
+"town square": {
+    ...
+    "items" : {
+        "pumpkin" : {
+            "name" : "pumpkin",
+            "status" : "default",
+            "take" : {
+                "default" : "You take the pumpkin."
+            },
+            "states" : {
+                "default" : {
+                    "descriptor" : "A large pumpkin sits by the door."
+                },
+                "smash" : {
+                    "descriptor" : "The gloppy remains of a smashed-up old pumpkin sit by the door.",
+                    "from" : {
+                        "default" : "You lift the pumpkin high over your head and slam it back down on the porch. It crumbles into little pumpkin chunklets."
+                    }
+                }
+            }
+        }
+    }
+}
+```
+So now, if the pumpkin's status is "default" and the player enters `take the pumpkin`, Bishop's Map will display "You take the pumpkin," and the player's inventory will have a pumpkin added to it.
+
+But this example leaves out one case: What if you want to allow the player to `take` the pumpkin after they `smash the pumpkin`? All we have to do is add another entry into the "take" object:
+```json
+"town square": {
+    ...
+    "items" : {
+        "pumpkin" : {
+            "name" : "pumpkin",
+            "status" : "default",
+            "take" : {
+                "default" : "You take the pumpkin.",
+                "smash" : "You scrape up the pumpkin goop and drop what you can into your backpack. It's... gross."
+            },
+            "states" : ...
+        }
+    }
+}
+```
+That's it! Now, when the player types `take the pumpkin`, the message they receive is based on the pumpkin's current status: If it's just sitting there, the player simply takes the pumpkin. But if the pumpkin has been smashed, the game engine tells them that they're scraping up the gloppy remains of the pumpkin. (If you wanted to prevent the player from taking the pumpkin after they `smash` it, all you have to do is leave that state out of the "take" object. "Take" commands are only processed when the item is in a state that is included in the "take" object.)
+
 ### status
 [string] *required*
 
@@ -75,8 +151,7 @@ The states, for all effective purposes, double as a list of verbs that can be do
 	"status" : "default",
 	"states" : {
 		"default" : {...},
-		"take" : {...},
-		"smash" : {...}
+		"smash" : {...}sit there
 	}
 	...
 }
@@ -215,8 +290,6 @@ For the "lighter" example above, for instance, this is how you would structure t
 Some states have other consequences automatically attached to them when an item is moved into them.
 
 ### take
-When a player takes an item, everything happens exactly as it would above: The engine verifies "take" is a valid state to move into, then prints the transitory message. In *addition*, the player's inventory will have **one of that item added to it**.
-
 Inventory items are grouped by the "name" property of the items being taken, so consistency is important. If the player takes the big pumpkin off of the porch, for example, their inventory would read:
 ```
 big pumpkin x 1
@@ -230,3 +303,8 @@ If you make the name something different -- "heavy pumpkin," for example, then t
 big pumpkin x 1
 heavy pumpkin x 1
 ```
+
+### drop
+Works essentially in the opposite way of `take`: The player has one of that item deducted from inventory, and the item is placed into the room in which the player has decided to `drop` it.
+
+*Note: When a dropped item is put into a room, it is placed there **in the state it was picked up**. So if you `smash the pumpkin`, then `take the pumpkin`, then `drop the pumpkin` in some other room, that other room will suddenly have a pile of smashed-up pumpkin goop on the floor.*
