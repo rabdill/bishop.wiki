@@ -93,6 +93,8 @@ Keep the player in the current location, but print an informational message. (Th
 
 ```
 
+#### changes
+See [[the article on change processing|Modifying game state from within the game]] for how to changes values elsewhere in the game when the player executes an action on a particular target.
 
 ### Special commands ##
 Some commands are built into the engine and don't have to be specified by the user:
