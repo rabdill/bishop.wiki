@@ -72,7 +72,7 @@ Send the player to another room or menu.
 		}
 	}
 }
-
+```
 #### print
 [string]
 
