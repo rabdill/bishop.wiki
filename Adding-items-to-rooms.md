@@ -138,7 +138,7 @@ Initially, this is just the name of the state the item is in when it's just lyin
 
 This is another object inside the item, in which we store all the different states in which the object can exist, and what the player is told as they move between them.
 
-The states, for all effective purposes, double as a list of verbs that can be done to the object. "Take," for example, is a common state: It's the state an object is in after it was lying around and the player took it by saying something like `take flashlight`. If you don't have any states other than the one in which the item starts, then the player will never be able to interact with it.
+The states, for all effective purposes, double as a list of verbs that can be done to the object. "Smash," for example, is the state an object is in after it was lying around and the player destroyed it by saying something like `smash lantern`.
 
 *Example:*<br>
 ```json
@@ -176,18 +176,17 @@ The text displayed to the player when they are in the same room as the item. Eac
 			"descriptor" : "A really big pumpkin sits on the ground here."
 			...
 		},
-		"take" : {
-			"descriptor" : ""
-			...
-		},
 		"smash" : {
 			"descriptor" : "The gloppy old remains of a pumpkin sit in a gross little pile here."
+			...
+		},
+		"carve" : {
+			"descriptor" : "An amateurish but friendly looking jack-o-lantern sits on the ground here."
 			...
 		}
 	}
 }
 ```
-Notice how the "take" descriptor in this case is an empty string (""). This is because you don't want a description of the pumpkin to be displayed after the player took it: If the player typed `take pumpkin`, the pumpkin would be put into the "take" state, but you wouldn't want to print something like "A big pumpkin USED TO be here," right?
 
 #### changes
 See [[the article on change processing|Modifying game state from within the game]] for how to changes values elsewhere in the game when an object is moved into a particular state.
@@ -197,7 +196,7 @@ See [[the article on change processing|Modifying game state from within the game
 
 This is another entry inside each of the item's possible states – you can *technically* exclude it from a state's description, but that will essentially make it impossible for the player to ever directly move the item into that state.
 
-It's the transitory message the player sees when they move an item between states, and it also serves as a list of allowed transitions. If you `smash the pumpkin`, for example, you can no longer `take the pumpkin`. See why below:
+It's the transitory message the player sees when they move an item between states, and it also serves as a list of allowed transitions. If you `smash the pumpkin`, for example, you can no longer `carve the pumpkin`. See why below:
 
 *Example:*<br>
 ```json
@@ -208,28 +207,32 @@ It's the transitory message the player sees when they move an item between state
 		"default" : {
 			"descriptor" : "A really big pumpkin sits on the ground here."
 		},
-		"take" : {
-			"descriptor" : "",
-			"from" : {
-				"default" : "You pick up the pumpkin and, somehow, get it wedged into your backpack."
-			}
-		},
 		"smash" : {
 			"descriptor" : "The gloppy old remains of a pumpkin sit in a gross little pile here.",
 			"from" : {
-				"default" : "You raise the pumpkin high above your head and throw it at the ground with all your strength. It splatters with a satisfying crack-splunk."
+				"default" : "You raise the pumpkin high above your head and throw it at the ground with all your strength. It splatters with a satisfying crack-splunk.",
+				"carve" : "You grab the jack-o-lantern you just finished carving and throw it as far as you can. When it lands, it splatters with a satisfying crack-splunk."
+			}
+		},
+		"carve" : {
+			"descriptor" : "An amateurish but friendly looking jack-o-lantern sits on the ground here.",
+			"from" : {
+				"default" : "You sit for a few minutes, poking at the front of the pumpkin with a sharp stick you've found nearby. When you're done, Something that looks sort of like a face is carved into the front of the pumpkin."
 			}
 		}
 	}
 }
 ```
-This pumpkin's states are pretty straightforward: It starts in "default." If the player types `take pumpkin`, the engine will follow the following steps:
+
+If a player tries to move an item into a state, but the state it's currently in is not mentioned in the new state's "from" block, the command will be rejected. In the above example, you can smash the pumpkin after carving it (you smash a jack-o-lantern instead), but there is no entry for "carve" in the "from" property of the "carve" state.
+
+Processing this pumpkin's states is pretty straightforward: It starts in "default." If the player types `smash pumpkin`, the engine will follow the following steps:
 
 1. It will see that "pumpkin" is the direct object in this command.
 1. It will look in the current room's "items" property to see if "pumpkin" is one of them.
-1. Finding "pumpkin" in the list of items, it will look to see if "take" is one of the possible states in which the pumpkin can be put.
-1. Finding that "take" is indeed a valid state for "pumpkin," it will look inside the "from" property of the pumpkin's "take" state, to see if the current status of the pumpkin ("default," in this case) is a state from which the player is allowed to `take` it.
-1. It will find that the player is allowed to move the pumpkin from the "default" state to the "take" state, and so will change the pumpkin's state to "take." It will also display the message associated with moving the pumpkin from "default" to "take" -- in the example above, that term would be "You pick up the pumpkin and, somehow, get it wedged into your backpack." (This transitory message will be printed in the "messages" box, not the "descriptions" box in which the room's description appears. The description will be reloaded, however, so any changes made to the room will be portrayed -- including the new state of the item in question.)
+1. Finding "pumpkin" in the list of items, it will look to see if "smash" is one of the possible states in which the pumpkin can be put.
+1. Finding that "smash" is indeed a valid state for "pumpkin," it will look inside the "from" property of the pumpkin's "smash" state, to see if the current status of the pumpkin ("default," in this case) is a state from which the player is allowed to `smash` it.
+1. It will find that the player is allowed to move the pumpkin from the "default" state to the "smash" state, and so will change the pumpkin's state to "smash." It will also display the message associated with moving the pumpkin from "default" to "smash" -- in the example above, that term would be "You raise the pumpkin high above your head and throw it at the ground with all your strength. It splatters with a satisfying crack-splunk." (This transitory message will be printed in the "messages" box, not the "descriptions" box in which the room's description appears. The description will be reloaded, however, so any changes made to the room will be portrayed -- including the new state of the item in question.)
 
 ## Synonyms
 Like with [actions](https://github.com/rabdill/bishops_map/wiki/Adding-actions-to-rooms#synonyms), you can attach synonyms to items *and* to states in which the items can be put -- so `take lighter` can be the same as `grab lighter` can be the same as `pick up zippo`, if you want them to be. The two objects you can add to a room's "synonyms" property for modifying items are "items" and "item states," which will provide the parser alternative words for recognizing verbs and direct objects.
