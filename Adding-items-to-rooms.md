@@ -34,6 +34,19 @@ This is the first key-value pair inside the object for the individual item. It i
 	...
 }
 ```
+### id
+[string] *required*
+
+This is just a string that assigns an item a *unique* identifier. The "name" field is used for display purposes and for grouping items in the player's inventory, but an "id" property can only be assigned to one item per game. It's used to identify unique items to be dropped, for example, and as part of the mechanism that removes an item from a room when you pick it up.
+
+*Example:*<br>
+```json
+"pumpkin" : {
+	"name" : "big pumpkin",
+	"id" : "town square pumpkin",
+	...
+}
+```
 
 ### messages
 [object]
@@ -44,6 +57,7 @@ These are pre-defined messages that are shown to the user when they try to use a
 ```json
 "pumpkin" : {
 	"name" : "big pumpkin",
+	"id" : "town square pumpkin",
 	"messages" : {
 		"examine" : "Seems like a pretty standard pumpkin. Maybe a little too mushy on top.",
 		"eat" : "The pumpkin would taste disgusting as it is, and you don't have time to make a pie."
@@ -64,6 +78,7 @@ For example: There is a pumpkin in a room, that you can either allow to sit ther
     "items" : {
         "pumpkin" : {
             "name" : "pumpkin",
+	    "id" : "town square pumpkin",
             "status" : "default",
             "states" : {
                 "default" : {
