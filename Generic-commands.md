@@ -1,0 +1,5 @@
+There are several commands that aren't related directly to items and actions you outline specifically:
+
+* `go [direction]` will take a player to the room you have specified in that direction. Traditionally, rooms are arranged along the cardinal directions, making the standard commands `go east`, `go north`, etc. There are shortcuts for the main directions using the first letter of the direction: `n` is short for `go north`, for example.
+* `view inventory` will show the player the items currently being carried. `i` is the shortcut command for this.
+* `look [direction]` will print a general description of whatever room is in that direction, if you've specified one by giving that room a "look" parameter. If the town square is to the east, for example, the player's `look east` command might tell them a little more than just "The town square is to the east," instead saying something like "The town square, bustling with activity. People seem to be carrying an awful lot of bread today." `look around` is a special case that will simply re-print the description of the room the player is currently in. `l` is a shortcut for `look around.
