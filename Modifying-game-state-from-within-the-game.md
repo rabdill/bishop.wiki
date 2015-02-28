@@ -9,10 +9,10 @@ Specifying changes is actually pretty simple: You just need to specify what valu
 ```
 And that's it! "Changes" is a list of changes, and each change is a list of parameters pointing the engine toward the value you need changed.
 
-### Where to put the changes
+## Where to put the changes
 The little list of changes is nice, but it won't do anything until you insert it into your game data. There are a few places from which you can trigger changes:
 
-#### The player performing an action
+### The player performing an action
 This is the way you would implement the secret library door example above. In the foyer's "actions" property, you would specify the "smash door" action [[like normal|Adding actions to rooms]], but you would also add your "changes" parameter:
 ```json
 "foyer" : {
@@ -36,10 +36,10 @@ This is the way you would implement the secret library door example above. In th
 }
 ```
 
-#### The player causing an item to change states
+### The player causing an item to change states
 Placing the "changes" property inside an item's state will trigger those changes every time the item enters that state. (If an item could conceivably enter a state multiple times, but you only want the change to happen the first time it enters the state, just add another change to the list that removes all the changes from that item's state.)
 
-*Example:*<br>
+*Example:*<br>e is that the new value you assign to a property doesn't always have to be a string -- it could be an a hash, like the first change in the basement, or an array, like the last basement change.
 ```json
 "items" : {
 	"lightbulb" : {
@@ -56,8 +56,8 @@ Placing the "changes" property inside an item's state will trigger those changes
 }
 ```
 
-#### The player entering a room
-You can allow the player to trigger changes just by entering a room - if a door locks behind them, for example, you might eliminate one of the room's exits. (Like the item changes, these will be triggered every time the player enters a room. If you only want the change to happen the first time, just add another change to the list that removes all the changes from that room.)
+### The player entering a room
+You can allow the player to trigger changes just by entering a room - if a door locks behind them, for example, you might eliminate one of the room's exits. (Like the item changes, these will be triggered every time the player enters a room. If you only want the change to happen the first time, just add another change to the list that removes all the chae is that the new value you assign to a property doesn't always have to be a string -- it could be an a hash, like the first change in the basement, or an array, like the last basement change.nges from that room.)
 
 *Example:*<br>
 ```json
@@ -77,3 +77,14 @@ You can allow the player to trigger changes just by entering a room - if a door 
 ```
 
 *Note: One thing you'll notice in the example above is that the new value you assign to a property doesn't always have to be a string -- it could be an a hash, like the first change in the basement, or an array, like the last basement change.*
+
+## Referencing other game values
+Sometimes, you may not want to change a game variable to a particular string or number: You may want to set it to whatever the value is of something else, which is totally possible with little effort. If you want to make the result of a change reference some other value in the game, simply wrap the last value in the change array in an object with a "reference" property, and refer to the result the same way you'd refer to the rest of the change. For example, if you wanted to have a change that set the living room's description to match whatever the description is of the lobby:
+```json
+"creepy basement" : {
+...
+	"changes" : [
+		["rooms", "living room", "entrance text", {"reference" : ["rooms","lobby","entrance text"]}]
+	]
+}
+```
