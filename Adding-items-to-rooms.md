@@ -79,7 +79,6 @@ For example: There is a pumpkin in a room, that you can either allow to sit ther
         "pumpkin" : {
             "name" : "pumpkin",
 	    "id" : "town square pumpkin",
-            "status" : "default",
             "states" : {
                 "default" : {
                     "descriptor" : "A large pumpkin sits by the door."
@@ -103,7 +102,6 @@ If you add a "take" property, you can specify a message for when the player trie
     "items" : {
         "pumpkin" : {
             "name" : "pumpkin",
-            "status" : "default",
             "take" : {
                 "default" : "You take the pumpkin."
             },
@@ -131,7 +129,6 @@ But this example leaves out one case: What if you want to allow the player to `t
     "items" : {
         "pumpkin" : {
             "name" : "pumpkin",
-            "status" : "default",
             "take" : {
                 "default" : "You take the pumpkin.",
                 "smash" : "You scrape up the pumpkin goop and drop what you can into your backpack. It's... gross."
@@ -144,9 +141,9 @@ But this example leaves out one case: What if you want to allow the player to `t
 That's it! Now, when the player types `take the pumpkin`, the message they receive is based on the pumpkin's current status: If it's just sitting there, the player simply takes the pumpkin. But if the pumpkin has been smashed, the game engine tells them that they're scraping up the gloppy remains of the pumpkin. (If you wanted to prevent the player from taking the pumpkin after they `smash` it, all you have to do is leave that state out of the "take" object. "Take" commands are only processed when the item is in a state that is included in the "take" object.)
 
 ### status
-[string] *required*
+[string]
 
-Initially, this is just the name of the state the item is in when it's just lying around, waiting to be acted upon. "Default" is probably a safe one to go with here, but in some cases, such as a torch, you might use something like "unlit" to be more descriptive, and also because it's a state to which the object might actually return.
+Initially, this is just the name of the state the item is in when it's just lying around, waiting to be acted upon. All items start in a state called "default" if you don't specify something different -- leaving it that way is probably a safe bet, but in some cases, such as a torch, you might use something like "extinguish" to be more descriptive, and also because it's a state to which the object might actually return.
 
 ### states
 [object] *required*
