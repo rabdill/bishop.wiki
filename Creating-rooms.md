@@ -9,12 +9,6 @@ A top-level object in the gamedata.js file.
 
 ### Parameters
 
-#### type
-["room"] *required*
-
-Helps to delineate rooms from other types of interactions the player would have with the game, such as [[menus|Creating menus]].
-
-
 #### name
 [string] *required*
 
@@ -70,7 +64,6 @@ In gamedata.js:
 ```json
 "rooms" : {
 	"lobby" : {
-	    "type" : "room",
 	    "name" : "the game lobby",
 	    "exits": {
 	        "south": "town square"
@@ -79,7 +72,6 @@ In gamedata.js:
 	},
 
 	"town square": {
-	    "type" : "room",
 	    "name" : "the town square",
 	    "exits": {
 	        "north" : "lobby",
