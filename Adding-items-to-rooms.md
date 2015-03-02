@@ -203,6 +203,67 @@ The text displayed to the player when they are in the same room as the item. Eac
 }
 ```
 
+#### requires
+[string]
+
+This is a property to add to a particular state to require that an item be used to move the item into that state. The property you're assigning (as of v0.2) is the term by which the player would have referred to the object initially -- the "(item name)" entry from the top of this page. For example:
+```
+```json
+"pumpkin" : {
+	"name" : "big pumpkin",
+	"messages" : {
+		"examine" : "Seems like a pretty standard pumpkin. Maybe a little too mushy on top.",
+		"eat" : "The pumpkin would taste disgusting as it is, and you don't have time to make a pie."
+	},
+	"status" : "default",
+	"states" : {
+		"default" : {
+			"descriptor" : "A really big pumpkin sits on the ground here."
+			...
+		},
+		"smash" : {
+			"descriptor" : "The gloppy old remains of a pumpkin sit in a gross little pile here."
+			...
+		},
+		"carve" : {
+			"requires" : "knife",
+			"descriptor" : "An amateurish but friendly looking jack-o-lantern sits on the ground here."
+			...
+		}
+	}
+}
+```
+All we changed here was to say that the player can't simply enter `carve the pumpkin` -- instead, they need to `carve the pumpkin with the knife`, or else it will simply say the command isn't possible. *(Because of the way articles are removed from commands, `carve the pumpkin with the knife` could be shortened to `carve pumpkin knife` and it would still work.)*
+
+One handy trick: You can put rejection messages for verbs that require tools in that item's "messages" section, like this:
+```json
+"pumpkin" : {
+	"name" : "big pumpkin",
+	"messages" : {
+		"examine" : "Seems like a pretty standard pumpkin. Maybe a little too mushy on top.",
+		"eat" : "The pumpkin would taste disgusting as it is, and you don't have time to make a pie.",
+		"carve" : "You poke at the pumpkin with your finger, but it's not particularly effective. If only you had some kind of tool to carve with..."
+	},
+	"status" : "default",
+	"states" : {
+		"default" : {
+			"descriptor" : "A really big pumpkin sits on the ground here."
+			...
+		},
+		"smash" : {
+			"descriptor" : "The gloppy old remains of a pumpkin sit in a gross little pile here."
+			...
+		},
+		"carve" : {
+			"requires" : "knife",
+			"descriptor" : "An amateurish but friendly looking jack-o-lantern sits on the ground here."
+			...
+		}
+	}
+}
+```
+Because messages aren't evaluated until after it's been determined that the command doesn't have any other potential meanings, a "carve" message in "messages" will only get printed if the `carve pumpkin` command didn't actually work.
+
 #### changes
 See [[the article on change processing|Modifying game state from within the game]] for how to changes values elsewhere in the game when an object is moved into a particular state.
 
