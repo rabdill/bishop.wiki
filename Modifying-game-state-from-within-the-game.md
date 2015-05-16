@@ -102,10 +102,8 @@ A change can include adding items to a room. The most obvious method, however, h
 					"default" : {
 						"descriptor" : "There's a key on the ground.",
 						"messages" : {
-							"examine" : "It's made of metal and seems, for reasons you can't quite put your finger on, to be quite old. It appears to be too small to fit a door or car."
-						},
-						"take" : {
-							"default" : "You put the key in your pocket."
+							"examine" : "It's made of metal and seems, for reasons you can't quite put your finger on, to be quite old. It appears to be too small to fit a door or car.",
+						"take" :  "You put the key in your pocket."
 						}
 					}
 				}
@@ -125,10 +123,8 @@ When the above set of changes is evaluated, the key will certainly be put into t
 				"default" : {
 					"descriptor" : "",
 					"messages" : {
-						"examine" : "It's made of metal and seems, for reasons you can't quite put your finger on, to be quite old. It appears to be too small to fit a door or car."
-					},
-					"take" : {
-						"default" : "You put the key in your pocket."
+						"examine" : "It's made of metal and seems, for reasons you can't quite put your finger on, to be quite old. It appears to be too small to fit a door or car.",
+						"take" :  "You put the key in your pocket."
 					}
 				}
 			}
@@ -150,10 +146,8 @@ There's still something wrong with the code above, however: The status of the it
 				"default" : {
 					"descriptor" : "",
 					"messages" : {
-						"examine" : "It's made of metal and seems, for reasons you can't quite put your finger on, to be quite old. It appears to be too small to fit a door or car."
-					},
-					"take" : {
-						"default" : "You put the key in your pocket."
+						"examine" : "It's made of metal and seems, for reasons you can't quite put your finger on, to be quite old. It appears to be too small to fit a door or car.",
+						"take" :  "You put the key in your pocket."
 					}
 				}
 			}
