@@ -88,3 +88,76 @@ Sometimes, you may not want to change a game variable to a particular string or 
 	]
 }
 ```
+
+## Adding items
+A change can include adding items to a room. The most obvious method, however, has multiple pitfalls. Take this one, for example:
+```
+"changes" : [
+	["rooms","master bedroom","items",
+		{
+			"key" : {
+				"name" : "small key",
+				"id" : "roomkey",
+				"states" : {
+					"default" : {
+						"descriptor" : "There's a key on the ground.",
+						"messages" : {
+							"examine" : "It's made of metal and seems, for reasons you can't quite put your finger on, to be quite old. It appears to be too small to fit a door or car."
+						},
+						"take" : {
+							"default" : "You put the key in your pocket."
+						}
+					}
+				}
+			}
+		}
+	]
+]
+```
+When the above set of changes is evaluated, the key will certainly be put into the room. But the change specified above replaces the hashmap of items in the room with the hashmap specified above -- which only includes the key. If the key is the only item in the room, then that isn't a problem. But if there are other items in the room, they'll be erased. The way to get around this is to change the way you specify the change. Above, we're modifying the "items" property of the room, when what we *should* be doing is modifying the "key" property of the "items," like this:
+```
+"changes" : [
+	["rooms","master bedroom","items","key",
+		{
+			"name" : "small key",
+			"id" : "roomkey",
+			"states" : {
+				"default" : {
+					"descriptor" : "",
+					"messages" : {
+						"examine" : "It's made of metal and seems, for reasons you can't quite put your finger on, to be quite old. It appears to be too small to fit a door or car."
+					},
+					"take" : {
+						"default" : "You put the key in your pocket."
+					}
+				}
+			}
+		}
+	]
+]
+```
+A small change, but one that will keep you from wasting a lot of time tracking down little bugs.
+
+There's still something wrong with the code above, however: The status of the item isn't set. When a game starts, the `setDefaults()` function goes through and sets the status of any items without one set specifically -- that's how all the items start in the "default" state. But this function can't reach items that don't exist yet, which includes the key above, that isn't added until later. To remedy this, **any items not present at the start of the game need to be created with a "status" property.** Like this:
+```
+"changes" : [
+	["rooms","master bedroom","items","key",
+		{
+			"name" : "small key",
+			"id" : "roomkey",
+			"status" : "default",
+			"states" : {
+				"default" : {
+					"descriptor" : "",
+					"messages" : {
+						"examine" : "It's made of metal and seems, for reasons you can't quite put your finger on, to be quite old. It appears to be too small to fit a door or car."
+					},
+					"take" : {
+						"default" : "You put the key in your pocket."
+					}
+				}
+			}
+		}
+	]
+]
+```
